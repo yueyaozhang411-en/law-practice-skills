@@ -1,71 +1,57 @@
-# Legal Issue Research Skill for Claude Code
+# Law Practice Skills for Claude Code
 
-A Claude Code skill that automates systematic legal issue research — from statutory framework mapping to case law benchmarking to a formatted Word report on your desktop.
+Claude Code 法律实务技能集合。目前包含：
 
-## What it does
+## Skills
 
-Given a legal topic (e.g., "non-compete agreements in China's internet industry"), this skill:
+### legal-issue-research — 法律问题检索
 
-1. Maps the full legal framework (laws → regulations → judicial interpretations)
-2. Identifies practical implementation problems with data support
-3. Traces root causes to specific regulatory gaps or conflicts
-4. Tracks policy evolution over time
-5. Searches official case databases (China Judgments Online, SPC Case Database) for benchmarking
-6. Generates a polished Word document (`.docx`) in STFangsong font, saved to your desktop
+系统性法律议题研究：从法条梳理、问题识别、原因剖析，到政策追踪、案例对标，最终自动生成一份格式规范的 Word 检索报告。
 
-## When to use
+**触发场景：**
 
-| Scenario | Example |
+| 场景 | 示例 |
 |---|---|
-| Research a legal topic | "Research the legal issues around university tech transfer in China" |
-| Policy implementation analysis | "What problems exist in implementing the new data export rules?" |
-| Legal framework overview | "What's the current legal framework for non-compete agreements?" |
-| Case law comparison | "Compare how Beijing and Shanghai courts handle trade secret disputes" |
-| Regulatory change tracking | "How have personal information protection rules evolved since 2020?" |
+| 研究某个法律议题 | "帮我研究高校科技成果转化的法律问题" |
+| 政策落地障碍分析 | "数据出境新规在实务中有什么落地问题" |
+| 法律框架全景梳理 | "竞业限制协议当前的法律框架是怎样的" |
+| 案例做法对比 | "对比 A 和 B 在职务发明归属问题上的司法实践" |
+| 法规变迁与影响 | "个保法相关配套规定最近有什么变化" |
 
-## Install
+## 安装
+
+### 方式一：npx skills（推荐）
 
 ```bash
-# Copy to your Claude Code skills directory
+npx skills add yueyaozhang411-en/law-practice-skills@legal-issue-research -g -y
+```
+
+### 方式二：手动复制
+
+```bash
 mkdir -p ~/.claude/skills/legal-issue-research
-cp SKILL.md ~/.claude/skills/legal-issue-research/
+cp legal-issue-research/SKILL.md ~/.claude/skills/legal-issue-research/
 ```
 
-Then restart Claude Code or use `/legal-issue-research` to invoke.
+安装后重启 Claude Code，对话中输入 `/legal-issue-research 你想研究的问题` 即可触发。
 
-## Requirements
+## 环境要求
 
-- Python 3 with `python-docx`:
-  ```bash
-  pip install python-docx
-  ```
-- STFangsong font (pre-installed on macOS; on Windows/Linux, install [STFangsong](https://fonts.google.com) or modify the font setting in SKILL.md)
+```bash
+pip install python-docx
+```
 
-## How it works
+macOS 默认自带华文仿宋（STFangsong）字体，Windows/Linux 需自行安装或修改 SKILL.md 中的字体设置。
+
+## 仓库结构
 
 ```
-User asks a legal question
-        │
-        ▼
-[Step 1] Define scope ─── keywords, jurisdiction, region, industry
-        │
-        ▼
-[Step 2] Map legal framework ─── laws + regulations + judicial interpretations
-        │
-        ▼
-[Step 3] Identify problems ─── data-backed issue discovery
-        │
-        ▼
-[Step 4] Trace root causes ─── regulatory gap/conflict analysis
-        │
-        ▼
-[Step 5] Track policy evolution ─── timeline + impact assessment
-        │
-        ▼
-[Step 6] Case benchmarking ─── SPC Case DB → Judgments Online → PKULaw
-        │
-        ▼
-[Step 7] Generate Word report ─── python-docx → STFangsong → desktop
+law-practice-skills/
+├── README.md
+├── LICENSE
+├── legal-issue-research/   ← 法律问题检索
+│   └── SKILL.md
+└── (更多 skill 陆续添加...)
 ```
 
 ## License
